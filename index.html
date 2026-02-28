@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Month With Diku 💕</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    padding: 30px 15px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin-top: 20px;
+    color: #ff4da6;
+}
+
+.typing {
+    font-size: 1.4rem;
+    margin-top: 15px;
+    height: 30px;
+    border-right: 2px solid white;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.photo {
+    margin-top: 25px;
+}
+
+.photo img {
+    width: 90%;
+    max-width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255, 0, 150, 0.8);
+}
+
+.countdown {
+    margin-top: 25px;
+    font-size: 1.5rem;
+    color: #ffd1f2;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4da6;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(45deg);
+    animation: float 6s infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    left: -10px;
+    top: 0;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(45deg); opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+}
+
+/* Confetti */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+/* Mobile */
+@media(max-width:600px){
+    h1 { font-size: 1.8rem; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+    <h1>Happy 1 Month Diku 💕</h1>
+    <div class="typing" id="typing"></div>
+
+    <div class="photo">
+        <img src="photo.jpg" alt="Our Photo">
+    </div>
+
+    <div class="countdown" id="countdown"></div>
+
+    <button onclick="playMusic()">Play Our Song 🎵</button>
+
+    <audio id="music" src="jaise-meratu.mp3"></audio>
+</div>
+
+<script>
+// Typing Animation
+const text = "I love you Diku 💕 One month down, forever to go...";
+let i = 0;
+function typingEffect() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typingEffect, 70);
+    }
+}
+typingEffect();
+
+// Countdown (Set your relationship start date here)
+const startDate = new Date("2026-01-01"); // CHANGE THIS
+const oneMonthDate = new Date(startDate);
+oneMonthDate.setMonth(oneMonthDate.getMonth() + 1);
+
+function updateCountdown() {
+    const now = new Date();
+    const diff = oneMonthDate - now;
+
+    if (diff <= 0) {
+        document.getElementById("countdown").innerHTML = "🎉 It's Our 1 Month Anniversary! 💕";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        `⏳ ${days}d ${hours}h ${minutes}m ${seconds}s left`;
+}
+setInterval(updateCountdown, 1000);
+
+// Music
+function playMusic() {
+    document.getElementById("music").play();
+}
+
+// Floating Hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+// Confetti Animation
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+for (let i = 0; i < 150; i++) {
+    confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 100
+    });
+}
+
+function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "pink";
+    ctx.beginPath();
+    for (let i = 0; i < confetti.length; i++) {
+        let c = confetti[i];
+        ctx.moveTo(c.x, c.y);
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2, true);
+    }
+    ctx.fill();
+    updateConfetti();
+}
+
+function updateConfetti() {
+    for (let i = 0; i < confetti.length; i++) {
+        let c = confetti[i];
+        c.y += Math.cos(c.d) + 1;
+        c.x += Math.sin(c.d);
+
+        if (c.y > canvas.height) {
+            confetti[i] = {
+                x: Math.random() * canvas.width,
+                y: 0,
+                r: c.r,
+                d: c.d
+            };
+        }
+    }
+}
+
+setInterval(drawConfetti, 20);
+</script>
+
+</body>
+</html>
